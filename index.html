@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stonova - Premium Granite & Stone</title>
+
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="./assets/images/logo/logo.svg"
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Rufina:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    />
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+      // Modern Hero Slider Logic with Ken Burns Effect
+      const backgroundImages = [
+        "./assets/images/home/hero1.webp",
+        "./assets/images/home/hero2.webp",
+        "./assets/images/home/hero3.webp",
+      ];
+
+      function initHeroSlider() {
+        const container = document.getElementById("dynamic-bg");
+        if (!container) return;
+
+        // Clean container but keep the gradient overlay
+        // We will insert images BEFORE the gradient
+        const gradientOverlay = container.querySelector(".bg-gradient-to-b");
+
+        // 1. Pre-generate DOM elements for all images
+        const slides = backgroundImages.map((src, index) => {
+          const slide = document.createElement("div");
+
+          // Base classes
+          slide.className =
+            "absolute inset-0 w-full h-full bg-cover bg-center transition-all ease-out";
+          slide.style.backgroundImage = `url('${src}')`;
+
+          // Initial State:
+          // Opacity 0
+          // Scale 1 (Normal size)
+          // Z-index 0
+          slide.style.opacity = "0";
+          slide.style.transform = "scale(1)";
+          slide.style.transformOrigin = "center center";
+          slide.style.zIndex = "0";
+          slide.style.overflow = "hidden";
+          slide.style.willChange = "transform, opacity";
+          slide.style.backfaceVisibility = "hidden";
+          slide.style.webkitBackfaceVisibility = "hidden";
+
+          // Transition settings:
+          // Opacity fades in/out over 1.5s
+          // Transform (Zoom) happens slowly over 8s
+          slide.style.transition =
+            "opacity 1.5s ease-in-out, transform 8s linear";
+
+          // Insert into DOM before the gradient overlay
+          container.insertBefore(slide, gradientOverlay);
+          return slide;
+        });
+
+        let currentIndex = 0;
+
+        function showSlide(index) {
+          // Check if mobile device for adjusted zoom scale
+          const isMobile = window.innerWidth <= 768;
+          const zoomScale = isMobile ? 1.1 : 1.15; // Reduced zoom on mobile to prevent overflow
+
+          // Reset all slides
+          slides.forEach((slide, i) => {
+            if (i === index) {
+              // Active Slide
+              slide.style.opacity = "1";
+              slide.style.zIndex = "1";
+              slide.style.transform = `scale(${zoomScale})`; // Slow zoom in
+            } else {
+              // Inactive Slides
+              slide.style.opacity = "0";
+              slide.style.zIndex = "0";
+
+              // Wait for fade out to finish before resetting scale
+              // to prevent "snap back" visual glitch
+              setTimeout(() => {
+                slide.style.transform = "scale(1)";
+              }, 1500);
+            }
+          });
+        }
+
+        // Initialize first slide immediately
+        showSlide(0);
+
+        // Cycle slides
+        setInterval(() => {
+          currentIndex = (currentIndex + 1) % slides.length;
+          showSlide(currentIndex);
+        }, 6000); // Change every 6 seconds
+      }
+
+      document.addEventListener("DOMContentLoaded", initHeroSlider);
+
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                gold: "#C5A059",
+                dark: "#111111",
+                gray: "#2A2A2A",
+                light: "#F5F5F5",
+                cream: "#F5EBCF",
+              },
+            },
+            fontFamily: {
+              sans: ["Montserrat", "sans-serif"],
+              serif: ["Rufina", "serif"],
+            },
+            backgroundImage: {
+              "hero-pattern": "url('./assets/images/home/hero.png')",
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      /* General Styles */
+      .text-shadow {
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+      }
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #1a1a1a;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #c5a059;
+        border-radius: 4px;
+      }
+      .form-input:focus {
+        outline: none;
+        border-color: #c5a059;
+      }
+
+      /* Prevent horizontal scroll on mobile due to zoom effect */
+      html,
+      body {
+        overflow-x: hidden;
+        max-width: 100vw;
+        width: 100%;
+        position: relative;
+      }
+
+      header {
+        overflow: hidden;
+        position: relative;
+        width: 100%;
+        max-width: 100vw;
+      }
+
+      #dynamic-bg {
+        overflow: hidden;
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: 100%;
+        height: 100%;
+        transform-origin: center center;
+      }
+
+      /* Ensure slides don't overflow during zoom */
+      #dynamic-bg > div[style*="background-image"] {
+        transform-origin: center center;
+        will-change: transform, opacity;
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+        overflow: hidden;
+      }
+
+      /* Mobile specific fixes */
+      @media (max-width: 768px) {
+        header {
+          overflow: hidden;
+          width: 100vw;
+          max-width: 100vw;
+        }
+
+        #dynamic-bg {
+          width: 100vw;
+          max-width: 100vw;
+          left: 0;
+          right: 0;
+        }
+
+        #dynamic-bg > div[style*="background-image"] {
+          width: 100%;
+          height: 100%;
+          min-width: 100%;
+          max-width: 100%;
+        }
+      }
+
+      /* Swiper Styling */
+      .mySwiper {
+        position: relative;
+        overflow: visible; /* Allows 3D shadows to show */
+        padding-bottom: 60px;
+        padding-top: 20px;
+      }
+      .swiper-pagination {
+        position: static !important;
+        margin-top: 20px;
+        text-align: center;
+      }
+      .swiper-pagination-bullet {
+        background: transparent;
+        opacity: 1;
+        width: 12px;
+        height: 12px;
+        margin: 0 6px !important;
+        border: 2px solid #c5a059;
+        border-radius: 50%;
+      }
+      .swiper-pagination-bullet-active {
+        background: #c5a059;
+        border-color: #c5a059;
+      }
+
+      /* --- NEW 3D STONE SLAB STYLES --- */
+      .stone-slab-card {
+        position: relative;
+        height: 380px;
+        border-radius: 20px;
+        overflow: hidden;
+        /* The Base 3D Structure */
+        transform-style: preserve-3d;
+        perspective: 1000px;
+        transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+
+        /* Chiseled Border & Depth Shadow */
+        border: 1px solid rgba(197, 160, 89, 0.5); /* Gold outline */
+        background-color: #000;
+
+        box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.7),
+          /* Deep Drop Shadow */ 0 0 0 1px #111,
+          /* Inner Frame */ 0 20px 25px -5px rgba(0, 0, 0, 0.4),
+          inset 0 0 40px rgba(0, 0, 0, 0.8); /* Inner depth */
+      }
+
+      /* The Glossy Sheen Overlay */
+      .stone-slab-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 50%;
+        height: 100%;
+        background: linear-gradient(
+          to right,
+          rgba(255, 255, 255, 0) 0%,
+          rgba(255, 255, 255, 0.2) 50%,
+          rgba(255, 255, 255, 0) 100%
+        );
+        transform: skewX(-25deg);
+        transition: all 0.75s;
+        z-index: 20;
+        pointer-events: none;
+      }
+
+      .stone-slab-card:hover::before {
+        left: 200%;
+      }
+
+      .stone-slab-card:hover {
+        transform: translateY(-10px) scale(1.02);
+        box-shadow: 0 25px 50px -12px rgba(197, 160, 89, 0.15),
+          /* Gold Glow on lift */ 0 0 0 2px #c5a059,
+          /* Gold Border Brightens */ 0 30px 60px -15px rgba(0, 0, 0, 0.8);
+        z-index: 30;
+      }
+
+      /* Image Handling inside the slab */
+      .stone-slab-image {
+        transition: transform 1.5s ease;
+        filter: brightness(0.85) contrast(1.1);
+      }
+
+      .stone-slab-card:hover .stone-slab-image {
+        transform: scale(1.15);
+        filter: brightness(1) contrast(1.1);
+      }
+
+      /* Get Offers Section - Mobile Design */
+      @media (max-width: 768px) {
+        .offers-section {
+          background-image: url("./assets/images/home/Offer_baner.png");
+          background-size: cover;
+          background-position: center;
+          background-repeat: no-repeat;
+          position: relative;
+          overflow: hidden;
+          padding: 3rem 1.5rem;
+        }
+
+        .offers-overlay {
+          background: rgba(10, 10, 10, 0.7) !important;
+          z-index: 2;
+        }
+
+        .offers-headline {
+          font-size: 1.875rem;
+          line-height: 1.3;
+          font-weight: 700;
+          text-align: left;
+          margin-bottom: 1.5rem;
+          position: relative;
+          z-index: 3;
+          color: #ffffff;
+          letter-spacing: -0.01em;
+          padding-right: 1rem;
+        }
+
+        .offers-button-mobile {
+          background: #d4af37 !important;
+          color: #000 !important;
+          border-radius: 10px;
+          font-weight: 700;
+          letter-spacing: 1.5px;
+          box-shadow: 0 4px 15px rgba(212, 175, 55, 0.25);
+          transition: all 0.3s ease;
+          padding: 1rem 2rem;
+          font-size: 0.875rem;
+          width: fit-content;
+        }
+
+        .offers-button-mobile:hover,
+        .offers-button-mobile:active {
+          background: #b8941e !important;
+          transform: translateY(-1px);
+          box-shadow: 0 6px 20px rgba(212, 175, 55, 0.35);
+        }
+
+        .offers-button-mobile i {
+          color: #000;
+          font-size: 0.875rem;
+          margin-left: 0.25rem;
+        }
+      }
+    </style>
+  </head>
+  <body
+    class="bg-white text-gray-800 font-sans antialiased overflow-x-hidden"
+    style="width: 100%; max-width: 100vw"
+  >
+    <div id="nav-placeholder"></div>
+
+    <header
+      class="relative h-[100dvh] w-full overflow-hidden"
+      style="width: 100%; max-width: 100vw"
+    >
+      <div
+        id="dynamic-bg"
+        class="absolute inset-0 w-full h-full"
+        style="width: 100%; max-width: 100%; overflow: hidden"
+      >
+        <div
+          class="absolute inset-0 bg-gradient-to-b from-black/60 via-black/30 to-black/70 z-10 pointer-events-none"
+        ></div>
+      </div>
+
+      <div
+        class="relative z-20 h-full container mx-auto px-4 md:px-6 flex flex-col justify-center items-center text-center text-white pt-20"
+        style="width: 100%; max-width: 100%"
+      >
+        <h1
+          class="font-serif text-3xl sm:text-5xl lg:text-7xl leading-tight mb-4 tracking-wide"
+          data-aos="fade-up"
+          data-aos-duration="1000"
+        >
+          House of natural stones
+        </h1>
+        <p
+          class="font-sans text-gray-200 text-xs sm:text-base tracking-widest uppercase mb-8 sm:mb-12 max-w-xl sm:max-w-2xl mx-auto"
+          data-aos="fade-up"
+          data-aos-delay="200"
+          data-aos-duration="1000"
+        >
+          Bringing 25 Years of Global Stone Craftsmanship to Australian Design.
+        </p>
+        <div
+          class="flex flex-col sm:flex-row gap-4 sm:gap-6 w-full sm:w-auto"
+          data-aos="fade-up"
+          data-aos-delay="400"
+          data-aos-duration="1000"
+        >
+          <a
+            href="./onlineshowroom.html"
+            class="w-full sm:w-auto min-w-[180px] px-8 py-3 bg-[#E3BC73] text-black font-semibold border border-[#E3BC73] transition-all duration-300 hover:bg-transparent hover:text-[#E3BC73]"
+            >View Collection</a
+          >
+          <a
+            href="#contact"
+            class="w-full sm:w-auto min-w-[180px] px-8 py-3 border border-[#E3BC73] text-[#E3BC73] font-semibold hover:bg-[#E3BC73] hover:text-black transition-all duration-300"
+            >Get The Quote</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <section
+      id="collection"
+      class="py-16 md:py-20 bg-[#F9F9F9] overflow-hidden"
+    >
+      <div class="container mx-auto px-6">
+        <div class="text-center mb-12">
+          <h2
+            class="font-serif text-3xl md:text-5xl text-brand-dark mb-4"
+            data-aos="fade-up"
+            data-aos-duration="800"
+          >
+            Discover Our Exquisite Granite Collections
+          </h2>
+          <p
+            class="text-gray-600 tracking-wide text-sm md:text-base"
+            data-aos="fade-up"
+            data-aos-delay="100"
+            data-aos-duration="800"
+          >
+            Discover unparalleled beauty and enduring quality in every slab.
+          </p>
+        </div>
+        <div
+          class="swiper mySwiper relative px-4 md:px-0 lg:mx-10 xl:mx-16"
+          data-aos="fade-up"
+          data-aos-delay="200"
+          data-aos-duration="1000"
+        >
+          <div class="swiper-wrapper py-6">
+            <div class="swiper-slide p-2">
+              <div class="stone-slab-card group cursor-pointer">
+                <img
+                  src="./assets/images/home/absolute_black.webp"
+                  alt="Absolute Black Granite"
+                  class="stone-slab-image w-full h-full object-cover"
+                />
+                <div
+                  class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-60 group-hover:opacity-80 transition-opacity duration-300"
+                ></div>
+                <div
+                  class="absolute bottom-0 left-0 right-0 p-6 translate-y-2 group-hover:translate-y-0 transition-transform duration-300"
+                >
+                  <h3 class="text-white font-serif text-2xl mb-2 text-shadow">
+                    Absolute Black
+                  </h3>
+                  <div
+                    class="h-0 group-hover:h-auto overflow-hidden transition-all duration-300"
+                  >
+                    <a
+                      href="./products/Absolute_Black.html"
+                      class="text-brand-gold text-sm uppercase tracking-widest font-bold hover:text-white transition-colors"
+                    >
+                      View Details <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="swiper-slide p-2">
+              <div class="stone-slab-card group cursor-pointer">
+                <img
+                  src="./assets/images/home/aromedha_white.webp"
+                  alt="Aromedha White"
+                  class="stone-slab-image w-full h-full object-cover"
+                />
+                <div
+                  class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-60 group-hover:opacity-80 transition-opacity duration-300"
+                ></div>
+                <div
+                  class="absolute bottom-0 left-0 right-0 p-6 translate-y-2 group-hover:translate-y-0 transition-transform duration-300"
+                >
+                  <h3 class="text-white font-serif text-2xl mb-2 text-shadow">
+                    Aromedha White
+                  </h3>
+                  <div
+                    class="h-0 group-hover:h-auto overflow-hidden transition-all duration-300"
+                  >
+                    <a
+                      href="./products/Aromedha_white.html"
+                      class="text-brand-gold text-sm uppercase tracking-widest font-bold hover:text-white transition-colors"
+                    >
+                      View Details <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="swiper-slide p-2">
+              <div class="stone-slab-card group cursor-pointer">
+                <img
+                  src="./assets/images/home/blue_pearl.webp"
+                  alt="Blue Pearl"
+                  class="stone-slab-image w-full h-full object-cover"
+                />
+                <div
+                  class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-60 group-hover:opacity-80 transition-opacity duration-300"
+                ></div>
+                <div
+                  class="absolute bottom-0 left-0 right-0 p-6 translate-y-2 group-hover:translate-y-0 transition-transform duration-300"
+                >
+                  <h3 class="text-white font-serif text-2xl mb-2 text-shadow">
+                    Blue Pearl
+                  </h3>
+                  <div
+                    class="h-0 group-hover:h-auto overflow-hidden transition-all duration-300"
+                  >
+                    <a
+                      href="./products/Blue_Pearl.html"
+                      class="text-brand-gold text-sm uppercase tracking-widest font-bold hover:text-white transition-colors"
+                    >
+                      View Details <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="swiper-slide p-2">
+              <div class="stone-slab-card group cursor-pointer">
+                <img
+                  src="./assets/images/home/carara_white.webp"
+                  alt="Carara White"
+                  class="stone-slab-image w-full h-full object-cover"
+                />
+                <div
+                  class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-60 group-hover:opacity-80 transition-opacity duration-300"
+                ></div>
+                <div
+                  class="absolute bottom-0 left-0 right-0 p-6 translate-y-2 group-hover:translate-y-0 transition-transform duration-300"
+                >
+                  <h3 class="text-white font-serif text-2xl mb-2 text-shadow">
+                    Carara White
+                  </h3>
+                  <div
+                    class="h-0 group-hover:h-auto overflow-hidden transition-all duration-300"
+                  >
+                    <a
+                      href="./products/Carara_white.html"
+                      class="text-brand-gold text-sm uppercase tracking-widest font-bold hover:text-white transition-colors"
+                    >
+                      View Details <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="swiper-slide p-2">
+              <div class="stone-slab-card group cursor-pointer">
+                <img
+                  src="./assets/images/home/Black_Galaxy.webp"
+                  alt="Black Galaxy"
+                  class="stone-slab-image w-full h-full object-cover"
+                />
+                <div
+                  class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-60 group-hover:opacity-80 transition-opacity duration-300"
+                ></div>
+                <div
+                  class="absolute bottom-0 left-0 right-0 p-6 translate-y-2 group-hover:translate-y-0 transition-transform duration-300"
+                >
+                  <h3 class="text-white font-serif text-2xl mb-2 text-shadow">
+                    Black Galaxy
+                  </h3>
+                  <div
+                    class="h-0 group-hover:h-auto overflow-hidden transition-all duration-300"
+                  >
+                    <a
+                      href="./products/Black_Galaxy.html"
+                      class="text-brand-gold text-sm uppercase tracking-widest font-bold hover:text-white transition-colors"
+                    >
+                      View Details <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="swiper-slide p-2">
+              <div class="stone-slab-card group cursor-pointer">
+                <img
+                  src="./assets/images/home/calacatta_white.webp"
+                  alt="Calacatta White"
+                  class="stone-slab-image w-full h-full object-cover"
+                />
+                <div
+                  class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-60 group-hover:opacity-80 transition-opacity duration-300"
+                ></div>
+                <div
+                  class="absolute bottom-0 left-0 right-0 p-6 translate-y-2 group-hover:translate-y-0 transition-transform duration-300"
+                >
+                  <h3 class="text-white font-serif text-2xl mb-2 text-shadow">
+                    Calacatta White
+                  </h3>
+                  <div
+                    class="h-0 group-hover:h-auto overflow-hidden transition-all duration-300"
+                  >
+                    <a
+                      href="./products/Culcutta_White.html"
+                      class="text-brand-gold text-sm uppercase tracking-widest font-bold hover:text-white transition-colors"
+                    >
+                      View Details <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="swiper-slide p-2">
+              <div class="stone-slab-card group cursor-pointer">
+                <img
+                  src="./assets/images/home/kashmir_gold.webp"
+                  alt="Kashmir Gold"
+                  class="stone-slab-image w-full h-full object-cover"
+                />
+                <div
+                  class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-60 group-hover:opacity-80 transition-opacity duration-300"
+                ></div>
+                <div
+                  class="absolute bottom-0 left-0 right-0 p-6 translate-y-2 group-hover:translate-y-0 transition-transform duration-300"
+                >
+                  <h3 class="text-white font-serif text-2xl mb-2 text-shadow">
+                    Kashmir Gold
+                  </h3>
+                  <div
+                    class="h-0 group-hover:h-auto overflow-hidden transition-all duration-300"
+                  >
+                    <a
+                      href="./products/Kashmir_Gold.html"
+                      class="text-brand-gold text-sm uppercase tracking-widest font-bold hover:text-white transition-colors"
+                    >
+                      View Details <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="swiper-pagination"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-20 bg-brand-cream overflow-hidden">
+      <div class="container mx-auto px-6">
+        <div class="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
+          <div
+            class="w-full lg:w-1/2 relative order-2 lg:order-1 hidden lg:block"
+            data-aos="fade-right"
+            data-aos-duration="1000"
+          >
+            <div class="relative rounded-lg overflow-hidden shadow-xl">
+              <img
+                src="./assets/images/home/bathroom.webp"
+                alt="Luxury Bathroom"
+                class="w-full h-[400px] md:h-[500px] object-cover"
+              />
+            </div>
+          </div>
+
+          <div class="w-full lg:w-1/2 order-1 lg:order-2">
+            <h2
+              class="font-serif text-3xl md:text-5xl text-brand-dark mb-2"
+              data-aos="fade-left"
+              data-aos-duration="800"
+            >
+              Why Choose Our Premium Granite?
+            </h2>
+            <p
+              class="text-brand-gold font-medium mb-8 text-sm uppercase tracking-wide"
+            >
+              From Quarry to Masterpiece
+            </p>
+
+            <p
+              class="text-gray-700 mb-10 leading-relaxed text-sm md:text-base"
+              data-aos="fade-left"
+              data-aos-delay="100"
+              data-aos-duration="800"
+            >
+              With over 20 years of heritage in stone craftsmanship, we blend
+              ancient granite craft with modern technology to deliver natural
+              elegance and lifetime durability. From cutting and polishing to
+              full-scale custom fabrication, we handle every step with precision
+              and care, bringing timeless beauty and strength to Australian
+              homes and commercial spaces.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
+              <div
+                data-aos="fade-up"
+                data-aos-delay="200"
+                data-aos-duration="800"
+              >
+                <h4 class="font-bold text-lg mb-4 text-brand-dark">
+                  Product Quality
+                </h4>
+                <ul class="space-y-4">
+                  <li class="flex items-start gap-3">
+                    <i
+                      class="fa-solid fa-check-circle text-brand-gold text-lg mt-0.5"
+                    ></i>
+                    <span class="text-sm text-gray-700 leading-snug"
+                      >Sourced Globally: Finest quarries worldwide.</span
+                    >
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <i
+                      class="fa-solid fa-check-circle text-brand-gold text-lg mt-0.5"
+                    ></i>
+                    <span class="text-sm text-gray-700 leading-snug"
+                      >Precision Cut: State-of-the-art waterjet
+                      technology.</span
+                    >
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <i
+                      class="fa-solid fa-check-circle text-brand-gold text-lg mt-0.5"
+                    ></i>
+                    <span class="text-sm text-gray-700 leading-snug"
+                      >Lifetime Guarantee: Built to last through
+                      generations.</span
+                    >
+                  </li>
+                </ul>
+              </div>
+              <div
+                data-aos="fade-up"
+                data-aos-delay="300"
+                data-aos-duration="800"
+              >
+                <h4 class="font-bold text-lg mb-4 text-brand-dark">
+                  Our Service Promise
+                </h4>
+                <ul class="space-y-4">
+                  <li class="flex items-start gap-3">
+                    <i
+                      class="fa-solid fa-check-circle text-brand-gold text-lg mt-0.5"
+                    ></i>
+                    <span class="text-sm text-gray-700 leading-snug"
+                      >Expert Consultation: Free design and measurement
+                      assistance.</span
+                    >
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <i
+                      class="fa-solid fa-check-circle text-brand-gold text-lg mt-0.5"
+                    ></i>
+                    <span class="text-sm text-gray-700 leading-snug"
+                      >Seamless Installation: Certified, in-house installation
+                      teams.</span
+                    >
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <i
+                      class="fa-solid fa-check-circle text-brand-gold text-lg mt-0.5"
+                    ></i>
+                    <span class="text-sm text-gray-700 leading-snug"
+                      >Direct Pricing: No middleman markups for value.</span
+                    >
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section
+      class="py-16 bg-cover bg-fixed relative offers-section"
+      style="background-image: url('./assets/images/home/Offer_baner.png')"
+    >
+      <div class="absolute inset-0 bg-[#0e1b2e]/90 offers-overlay"></div>
+      <div
+        class="container mx-auto px-6 relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-8"
+      >
+        <div
+          class="max-w-2xl w-full md:w-auto"
+          data-aos="fade-right"
+          data-aos-duration="1000"
+        >
+          <h2
+            class="font-serif text-3xl md:text-5xl text-white leading-tight offers-headline"
+          >
+            Don't Miss Our Holiday <br />
+            Granite Offers!
+          </h2>
+          <div
+            class="mt-6 md:mt-0 md:hidden"
+            data-aos="fade-left"
+            data-aos-duration="1000"
+          >
+            <button
+              class="offers-button-mobile bg-[#D4AF37] hover:bg-[#B8941E] text-black font-bold py-4 px-8 text-base transition-colors flex items-center gap-3 uppercase tracking-wider rounded-lg"
+            >
+              GET OFFERS <i class="fa-solid fa-chevron-right"></i>
+            </button>
+          </div>
+        </div>
+        <div
+          class="hidden md:block"
+          data-aos="fade-left"
+          data-aos-duration="1000"
+        >
+          <button
+            class="bg-brand-gold hover:bg-white hover:text-black text-brand-dark font-bold py-4 px-10 text-lg transition-colors flex items-center gap-3 uppercase tracking-wider"
+          >
+            Get Offers <i class="fa-solid fa-chevron-right"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-24 bg-white">
+      <div class="container mx-auto px-6 text-center mb-16">
+        <h2
+          class="font-serif text-3xl md:text-5xl text-brand-dark mb-4"
+          data-aos="fade-up"
+          data-aos-duration="800"
+        >
+          Our Signature Granite Services
+        </h2>
+        <p
+          class="text-brand-gold font-medium uppercase tracking-wider text-sm"
+          data-aos="fade-up"
+          data-aos-delay="100"
+          data-aos-duration="800"
+        >
+          Crafting Your Vision from Selection to Installation
+        </p>
+      </div>
+      <div class="container mx-auto px-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div
+            class="border border-brand-gold p-8 flex flex-col items-start text-left hover:shadow-xl transition-shadow bg-white h-full justify-center min-h-[300px]"
+            data-aos="fade-up"
+            data-aos-delay="0"
+            data-aos-duration="800"
+          >
+            <div class="text-brand-gold text-5xl mb-6">
+              <i class="fa-solid fa-magnifying-glass-location"></i>
+            </div>
+            <h3 class="font-bold text-lg mb-3">1. Curated Stone Selection</h3>
+            <p class="text-sm text-gray-600 leading-relaxed">
+              Explore our diverse collection of premium granite slabs,
+              hand-picked for their unique beauty and quality.
+            </p>
+          </div>
+
+          <div
+            class="border border-brand-gold p-8 flex flex-col items-start text-left hover:shadow-xl transition-shadow bg-white h-full justify-center min-h-[300px]"
+            data-aos="fade-up"
+            data-aos-delay="100"
+            data-aos-duration="800"
+          >
+            <div class="text-brand-gold text-5xl mb-6">
+              <i class="fa-solid fa-ruler-combined"></i>
+            </div>
+            <h3 class="font-bold text-lg mb-3">
+              2. Precision Templating & Design
+            </h3>
+            <p class="text-sm text-gray-600 leading-relaxed">
+              Our experts provide accurate measurements and collaborate with you
+              to perfect your design vision.
+            </p>
+          </div>
+
+          <div
+            class="h-[300px] md:h-auto overflow-hidden relative hidden lg:block"
+            data-aos="zoom-in"
+            data-aos-delay="200"
+            data-aos-duration="1000"
+          >
+            <img
+              src="../assets/images/home/services01.webp"
+              alt="bathroom Room Granite"
+              class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+            />
+          </div>
+
+          <div
+            class="h-[300px] md:h-auto overflow-hidden relative order-last md:order-none hidden lg:block"
+            data-aos="zoom-in"
+            data-aos-delay="300"
+            data-aos-duration="1000"
+          >
+            <img
+              src="./assets/images/home/kitchen.webp"
+              alt="Kitchen Granite"
+              class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+            />
+          </div>
+
+          <div
+            class="border border-brand-gold p-8 flex flex-col items-start text-left hover:shadow-xl transition-shadow bg-white h-full justify-center min-h-[300px]"
+            data-aos="fade-up"
+            data-aos-delay="400"
+            data-aos-duration="800"
+          >
+            <div class="text-brand-gold text-5xl mb-6">
+              <i class="fa-solid fa-certificate"></i>
+            </div>
+            <h3 class="font-bold text-lg mb-3">3. Expert Craftsmanship</h3>
+            <p class="text-sm text-gray-600 leading-relaxed">
+              Utilizing advanced technology and skilled artisans, we cut and
+              polish your stone to exact specifications.
+            </p>
+          </div>
+
+          <div
+            class="border border-brand-gold p-8 flex flex-col items-start text-left hover:shadow-xl transition-shadow bg-white h-full justify-center min-h-[300px]"
+            data-aos="fade-up"
+            data-aos-delay="500"
+            data-aos-duration="800"
+          >
+            <div class="text-brand-gold text-5xl mb-6">
+              <i class="fa-solid fa-house-chimney"></i>
+            </div>
+            <h3 class="font-bold text-lg mb-3">4. Flawless Installation</h3>
+            <p class="text-sm text-gray-600 leading-relaxed">
+              Our certified team ensures a seamless and secure installation,
+              bringing your vision to life beautifully.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="relative py-28 bg-stone-900 overflow-hidden">
+      <div class="absolute inset-0 z-0">
+        <img
+          src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?q=80&w=2000&auto=format&fit=crop"
+          alt="Kitchen Background"
+          class="w-full h-full object-cover opacity-40"
+        />
+        <div class="absolute inset-0 bg-black/50"></div>
+      </div>
+      <div
+        class="container mx-auto px-6 relative z-10 flex flex-col md:flex-row items-center"
+      >
+        <div
+          class="w-full md:w-1/2 lg:w-5/12 bg-black/80 backdrop-blur-sm p-10 md:p-12 border-l-4 border-brand-gold text-white shadow-2xl"
+          data-aos="fade-right"
+          data-aos-duration="1000"
+        >
+          <p
+            class="text-gray-300 italic leading-relaxed mb-6 font-light text-sm md:text-base"
+          >
+            "The pricing was competitive, but the level of professionalism was
+            exceptional. The installation crew was fast, clean, and courteous,
+            completing the job ahead of schedule. We absolutely love our Volcano
+            Granite countertops; they have completely transformed our living
+            area. Outstanding service from start to finish."
+          </p>
+          <div class="flex items-center text-brand-gold text-sm gap-1 mb-4">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i
+            ><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i
+            ><i class="fa-solid fa-star"></i>
+          </div>
+          <div>
+            <h4 class="font-bold text-lg text-white">Jennifer R.</h4>
+            <p class="text-xs text-brand-gold uppercase tracking-wider">
+              Homeowner, Melbourne, VIC
+            </p>
+          </div>
+        </div>
+        <div
+          class="w-full md:w-1/2 lg:w-7/12 mt-10 md:mt-0 text-right"
+          data-aos="fade-left"
+          data-aos-duration="1000"
+        >
+          <h2
+            class="font-serif text-5xl md:text-6xl lg:text-8xl text-white opacity-90 drop-shadow-xl"
+          >
+            Client's Reviews!
+          </h2>
+        </div>
+      </div>
+    </section>
+
+    <div class="bg-brand-dark">
+      <section id="contact" class="container mx-auto px-6 py-20">
+        <h2
+          class="font-serif text-4xl text-center text-white mb-12"
+          data-aos="fade-up"
+          data-aos-duration="800"
+        >
+          Have Questions? We're Here to Help..!
+        </h2>
+        <div
+          class="max-w-4xl mx-auto border border-brand-gold/30 p-1"
+          data-aos="zoom-in-up"
+          data-aos-duration="1000"
+        >
+          <div class="bg-[#111] p-6 md:p-12">
+            <div
+              id="home-success-message"
+              class="hidden flex-col items-center justify-center py-8 text-center"
+            >
+              <div
+                class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mb-4"
+              >
+                <i class="fa-solid fa-check text-green-500 text-2xl"></i>
+              </div>
+              <h3 class="font-serif text-2xl text-white mb-2">Message Sent!</h3>
+              <p class="text-gray-300 text-sm">
+                Thank you for reaching out. We will get back to you shortly.
+              </p>
+            </div>
+            <form id="home-contact-form" class="space-y-6">
+              <input
+                type="hidden"
+                name="access_key"
+                value="bd511e63-733d-47fc-a5fd-86da0735257a"
+              />
+              <div class="grid grid-cols-1 md:grid-cols-1 gap-6">
+                <div class="flex flex-col">
+                  <label
+                    for="home-name"
+                    class="text-brand-gold mb-2 font-serif text-lg"
+                    >Name</label
+                  ><input
+                    type="text"
+                    id="home-name"
+                    name="name"
+                    required
+                    class="w-full p-3 rounded bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-brand-gold"
+                  />
+                </div>
+                <div class="flex flex-col">
+                  <label
+                    for="home-email"
+                    class="text-brand-gold mb-2 font-serif text-lg"
+                    >Email</label
+                  ><input
+                    type="email"
+                    id="home-email"
+                    name="email"
+                    required
+                    class="w-full p-3 rounded bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-brand-gold"
+                  />
+                </div>
+              </div>
+              <div class="flex flex-col">
+                <label
+                  for="home-message"
+                  class="text-brand-gold mb-2 font-serif text-lg"
+                  >Message</label
+                ><textarea
+                  id="home-message"
+                  name="message"
+                  rows="6"
+                  class="w-full p-3 rounded bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-brand-gold"
+                ></textarea>
+              </div>
+              <div id="home-form-error" class="hidden text-red-400 text-sm">
+                Something went wrong. Please try again.
+              </div>
+              <div>
+                <button
+                  id="home-submit-btn"
+                  type="submit"
+                  class="bg-transparent border border-brand-gold text-brand-gold px-10 py-3 hover:bg-brand-gold hover:text-black transition-all duration-300 font-medium text-sm rounded-sm"
+                >
+                  Send a message
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <div id="footer-placeholder"></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+      function fetchComponent(elementId, filePath) {
+        return fetch(filePath)
+          .then((response) => {
+            if (!response.ok) throw new Error("Load failed");
+            return response.text();
+          })
+          .then((html) => {
+            const container = document.getElementById(elementId);
+            container.innerHTML = html;
+            // Execute internal scripts (like mobile menu)
+            container.querySelectorAll("script").forEach((old) => {
+              const script = document.createElement("script");
+              script.textContent = old.textContent;
+              document.body.appendChild(script);
+            });
+          })
+          .catch((e) => console.error("Error loading component:", e));
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        // Load Navbar and Footer
+        Promise.all([
+          fetchComponent("nav-placeholder", "./components/navbar.html"),
+          fetchComponent("footer-placeholder", "./components/footer.html"),
+        ]).then(() => {
+          // Initialize AOS only after content is loaded
+          AOS.init({
+            once: true,
+            offset: 100,
+            duration: 800,
+            easing: "ease-out-cubic",
+          });
+        });
+
+        // Initialize Swiper
+        new Swiper(".mySwiper", {
+          slidesPerView: 1,
+          spaceBetween: 24,
+          loop: true,
+          autoplay: { delay: 5000, disableOnInteraction: false },
+          pagination: { el: ".swiper-pagination", clickable: true },
+          breakpoints: {
+            768: { slidesPerView: 2 },
+            1024: { slidesPerView: 3, spaceBetween: 32 },
+          },
+        });
+
+        // Contact Form
+        const form = document.getElementById("home-contact-form");
+        if (form) {
+          form.addEventListener("submit", function (e) {
+            e.preventDefault();
+            const btn = document.getElementById("home-submit-btn");
+            btn.innerHTML = "Sending...";
+            btn.disabled = true;
+            fetch("https://api.web3forms.com/submit", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                Accept: "application/json",
+              },
+              body: JSON.stringify(Object.fromEntries(new FormData(form))),
+            })
+              .then((r) => {
+                if (r.ok) {
+                  form.classList.add("hidden");
+                  document
+                    .getElementById("home-success-message")
+                    .classList.remove("hidden");
+                  document
+                    .getElementById("home-success-message")
+                    .classList.add("flex");
+                }
+              })
+              .finally(() => {
+                btn.innerHTML = "Send a message";
+                btn.disabled = false;
+              });
+          });
+        }
+      });
+    </script>
+  </body>
+</html>
